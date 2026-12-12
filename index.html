@@ -18,7 +18,7 @@
   --marker:'Permanent Marker', 'Comic Sans MS', cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:120px}
 body{font-family:var(--body);font-size:19px;line-height:1.25;color:var(--ink);background:var(--yellow);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -106,7 +106,7 @@ button{font:inherit;cursor:pointer}
 .menu{background:var(--ink);color:#fff;position:relative}
 .menu .h2{text-shadow:5px 5px 0 var(--red)}
 .menu .lead{color:#ddd}
-.chips{position:sticky;top:56px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin-top:20px;background:var(--ink);scrollbar-width:none}
+.chips{position:sticky;top:56px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;padding:14px 0;margin-top:20px;background:var(--ink);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:transparent;text-decoration:none;font-weight:800;text-transform:uppercase;font-size:17px;padding:7px 15px;border:2.5px solid #fff;border-radius:999px;color:#fff}
 .chip:hover,.chip.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
@@ -196,10 +196,14 @@ footer{background:var(--red);color:#fff;border-top:5px solid var(--ink)}
   .hero{grid-template-columns:1fr;gap:0}
   .poster{display:none}
   .burst{left:-40px;width:140px;height:140px}
-  .wall__grid{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:10px 6px 18px;margin-inline:-6px;scrollbar-width:none}
-  .wall__grid::-webkit-scrollbar{display:none}
-  .card{flex:0 0 min(84%,340px);scroll-snap-align:center}
-  .card:nth-child(2){flex-basis:min(88%,360px);margin-left:28px}
+  .wall__grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .card{box-shadow:5px 5px 0 rgba(0,0,0,.2)}
+  .card,.card:nth-child(1),.card:nth-child(2),.card:nth-child(3){transform:none}
+  .card__img img{height:120px!important}
+  .card h3{font-size:30px}
+  .card:nth-child(2) h3{font-size:26px}
+  .chips{flex-wrap:wrap;overflow:visible;justify-content:center}
+  .chip{font-size:15px;padding:6px 12px}
   .rev{grid-template-columns:1fr;gap:16px;padding:20px}
   .rev__g{display:none}
   .visit{grid-template-columns:1fr}
@@ -215,7 +219,6 @@ footer{background:var(--red);color:#fff;border-top:5px solid var(--ink)}
   .top__logo{width:80px}
   .top nav a{font-size:14px;padding:4px 7px;box-shadow:2px 2px 0 var(--ink)}
   .hero h1{-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--red)}
-  .swipe{display:block!important}
   .hero__cta .btn{font-size:16px;padding:10px 14px}
   .hero__sub{font-size:19px;margin-top:12px}
   .hero__cta{margin-top:16px}
@@ -285,7 +288,6 @@ footer{background:var(--red);color:#fff;border-top:5px solid var(--ink)}
 <div class="section">
   <h2 class="h2" data-i18n="promosTitle">Lo que está en la pared</h2>
   <p class="lead" data-i18n="promosLead">Las promos que ves colgadas en el local, con los precios escritos a mano.</p>
-  <p class="swipe" style="display:none;font-weight:800;text-transform:uppercase;font-size:15px;margin-top:8px" data-i18n="swipe">Deslizá para ver más →</p>
 
   <div class="wall__grid">
     <article class="card">
